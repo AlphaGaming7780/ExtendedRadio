@@ -16,6 +16,7 @@ declare module "cs2/ui" {
   }
   export type BalloonDirection = "up" | "down" | "left" | "right";
   export type BalloonAlignment = "start" | "center" | "end";
+  export type CornerAlignment = "none" | "topLeft" | "topRight" | "bottomLeft" | "bottomRight";
   export interface BalloonTheme extends TransitionStyles {
   	balloon: string;
   	bounds: string;
@@ -31,6 +32,14 @@ declare module "cs2/ui" {
   	center: string;
   	end: string;
   }
+  export interface BalloonUITarget {
+  	uiTag: string;
+  	direction: BalloonDirection;
+  	alignment: BalloonAlignment;
+  	cornerAlignment: CornerAlignment;
+  	hideArrow: boolean;
+  	highlightUiElement: boolean;
+  }
   export interface TooltipProps extends ClassProps {
   	tooltip: ReactNode;
   	disabled?: boolean;
@@ -41,6 +50,7 @@ declare module "cs2/ui" {
   	direction?: BalloonDirection;
   	alignment?: BalloonAlignment;
   	children: RefReactElement;
+  	balloonUiTarget?: BalloonUITarget;
   	anchorElRef?: RefObject<HTMLElement>;
   }
   export export const Tooltip: import("react").MemoExoticComponent<(props: TooltipProps & {
@@ -234,7 +244,10 @@ declare module "cs2/ui" {
   }
   export type Action = () => void | boolean;
   export type Action1D = (value: number) => void | boolean;
+  export type Action2D = (value: Number2) => void | boolean;
   export interface InputActionsDefinition {
+  	"Step Value": Action1D;
+  	"Radial focus": Action2D;
   	"Move Horizontal": Action1D;
   	"Change Slider Value": Action1D;
   	"Change Tool Option": Action1D;
@@ -291,6 +304,8 @@ declare module "cs2/ui" {
   	"Switch Toolmode": Action;
   	"Toggle Snapping": Action;
   	"Toggle Contour Lines": Action;
+  	"Switch Parallel Side": Action;
+  	"Mirror Placement": Action;
   	"Capture Keyframe": Action;
   	"Reset Property": Action;
   	"Toggle Property": Action;
@@ -306,6 +321,10 @@ declare module "cs2/ui" {
   	"Speed 1": Action;
   	"Speed 2": Action;
   	"Speed 3": Action;
+  	"Speed mode on": Action;
+  	"Speed mode off": Action;
+  	"Speed up": Action;
+  	"Speed down": Action;
   	"Bulldozer": Action;
   	"Exit Underground Mode": Action;
   	"Enter Underground Mode": Action;
@@ -323,10 +342,12 @@ declare module "cs2/ui" {
   	"Economy Panel": Action;
   	"City Information Panel": Action;
   	"Statistic Panel": Action;
+  	"Toggle Global Contour Lines": Action;
   	"Transportation Overview Panel": Action;
   	"Notification Panel": Action;
   	"Chirper Panel": Action;
   	"Lifepath Panel": Action;
+  	"Universal Mod Panel": Action;
   	"Event Journal Panel": Action;
   	"Radio Panel": Action;
   	"Photo Mode Panel": Action;
@@ -530,6 +551,7 @@ declare module "cs2/ui" {
   export interface InfoRowProps extends ClassProps {
   	icon?: string;
   	left?: ReactNode;
+  	center?: ReactNode;
   	right?: ReactNode;
   	tooltip?: ReactNode;
   	link?: ReactNode;
@@ -540,7 +562,7 @@ declare module "cs2/ui" {
   	noShrinkRight?: boolean;
   	justifyLeft?: boolean;
   }
-  export const InfoRow: ({ icon, left, right, tooltip, link, uppercase, subRow, subRowDimmed, disableFocus, className, noShrinkRight, justifyLeft }: InfoRowProps) => JSX.Element;
+  export const InfoRow: ({ icon, left, center, right, tooltip, link, uppercase, subRow, subRowDimmed, disableFocus, className, noShrinkRight, justifyLeft }: InfoRowProps) => JSX.Element;
   export interface SimplePanelProps extends PanelProps {
   	draggable?: false | undefined;
   }
@@ -592,7 +614,7 @@ declare module "cs2/ui" {
   export interface ScrollableProps {
   	horizontal?: boolean;
   	vertical?: boolean;
-  	trackVisibility?: "always" | "scrollable";
+  	trackVisibility?: "always" | "scrollable" | "reserve";
   	overshootX?: number;
   	overshootY?: number;
   	smooth?: boolean;
@@ -604,6 +626,7 @@ declare module "cs2/ui" {
   	onOverflowY?: (overflow: boolean) => void;
   	autoScroll?: boolean;
   	autoScrollSettings?: AutoScrollSettings;
+  	useNewStyle?: boolean;
   }
   export export const Scrollable: (props: ScrollableProps & {
   	children?: import("react").ReactNode;

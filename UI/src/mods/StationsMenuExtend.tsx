@@ -1,13 +1,13 @@
 import { ModuleRegistryExtend } from "cs2/modding";
 import { RadioNetwork, UISound, prefab, radio } from "cs2/bindings";
 import { trigger, useValue } from "cs2/api";
-import { StationsMenuSCSS } from "../../game-ui/game/components/radio/radio-panel/stations-menu/stations-menu.module.scss";
+import { StationsMenuSCSS } from "@game-ui/game/components/radio/radio-panel/stations-menu/stations-menu.module.scss";
 import classNames from "classnames";
-import { TutorialTarget } from "../../game-ui/game/components/tutorials/tutorial-target/tutorial-target";
+import { TutorialTarget } from "@game-ui/game/components/tutorials/tutorial-target/tutorial-target";
 import { Scrollable, Tooltip } from "cs2/ui";
-import { TooltipLayout } from "../../game-ui/common/tooltip/description-tooltip/description-tooltip";
+import { TooltipLayout } from "@game-ui/common/tooltip/description-tooltip/description-tooltip";
 import { useLocalization } from "cs2/l10n";
-import { IconButton } from "../../game-ui/common/input/button/icon-button";
+import { IconButton } from "@game-ui/common/input/button/icon-button";
 import ExtendedStationsMenuSCSS from "./Styles/StationsMenu.module.scss";
 
 export const StationsMenuExtend: ModuleRegistryExtend = (Component: any) => {
@@ -28,7 +28,7 @@ export const StationsMenuExtend: ModuleRegistryExtend = (Component: any) => {
 			var title = radioNetwork.nameId ? translate(radioNetwork.nameId) : radioNetwork.name
 			var description = radioNetwork.descriptionId ? translate(radioNetwork.descriptionId) : radioNetwork.description
 
-			return <Tooltip {...{ tooltip: TooltipLayout({ title: title, description: description },) }}>
+			return <Tooltip {...{ tooltip: <TooltipLayout title={title} description={description} /> }}>
 				{
 					<IconButton
 						src={radioNetwork.icon}

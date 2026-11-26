@@ -83,6 +83,7 @@ module.exports = {
     modules: ["node_modules", path.join(__dirname, "src")],
     alias: {
       "mod.json": path.resolve(__dirname, "mod.json"),
+      "@game-ui": path.resolve(__dirname, "game-ui"),
     },
   },
   output: {

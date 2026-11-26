@@ -2,13 +2,13 @@ import { ModuleRegistryExtend } from "cs2/modding";
 import { RadioNetwork, prefab, radio } from "cs2/bindings";
 import { bindValue, trigger, useValue } from "cs2/api";
 import { Scrollable, Tooltip } from "cs2/ui";
-import { FoldoutItem, FoldoutItemHeader } from "../../game-ui/common/foldout/foldout-item";
-import { StationDetailSCSS } from "../../game-ui/game/components/radio/radio-panel/station-detail/station-detail.module.scss";
-import { StatisticsItemSCSS } from "../../game-ui/game/components/statistics-panel/menu/item/statistics-item.module.scss";
-import { Checkbox } from "../../game-ui/common/input/toggle/checkbox/checkbox";
-import { StatisticsCheckboxSCSS } from "../../game-ui/game/components/statistics-panel/menu/item/statistics-checkbox.module.scss";
+import { FoldoutItem, FoldoutItemHeader } from "@game-ui/common/foldout/foldout-item";
+import { StationDetailSCSS } from "@game-ui/game/components/radio/radio-panel/station-detail/station-detail.module.scss";
+import { StatisticsItemSCSS } from "@game-ui/game/components/statistics-panel/menu/item/statistics-item.module.scss";
+import { Checkbox } from "@game-ui/common/input/toggle/checkbox/checkbox";
+import { StatisticsCheckboxSCSS } from "@game-ui/game/components/statistics-panel/menu/item/statistics-checkbox.module.scss";
 import MixNetworkSCSS from "../mods/Styles/MixNetworks.module.scss";
-import { FoldoutItemSCSS } from "../../game-ui/common/foldout/foldout-item.module.scss";
+import { FoldoutItemSCSS } from "@game-ui/common/foldout/foldout-item.module.scss";
 
 export type RadioTag = {
 	Name: string

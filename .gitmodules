@@ -1,0 +1,3 @@
+[submodule "UI/game-ui"]
+	path = UI/game-ui
+	url = https://github.com/AlphaGaming7780/CS2-GameUI.git

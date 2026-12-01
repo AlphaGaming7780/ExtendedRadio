@@ -99,7 +99,6 @@ namespace ExtendedRadio
         public bool AudioFormatFLAC { get; set; } = false;
 
 
-
         public string LastRadio = null;
 
 

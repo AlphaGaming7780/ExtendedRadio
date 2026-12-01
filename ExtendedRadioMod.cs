@@ -108,6 +108,8 @@ namespace ExtendedRadio
 
 			string newRelativePath = typeof(Setting).GetCustomAttribute<FileLocationAttribute>()?.fileName;
 			if (string.IsNullOrEmpty(newRelativePath)) return;
+			// FileLocation has no extension: the database adds it, File.Exists / WriteAllText need it.
+			if (!newRelativePath.EndsWith(SettingAsset.kExtension, StringComparison.OrdinalIgnoreCase)) newRelativePath += SettingAsset.kExtension;
 			string newFile = Path.GetFullPath(Path.Combine(EnvPath.kUserDataPath, newRelativePath));
 			if (IsSameFile(oldFile, newFile)) return;
 

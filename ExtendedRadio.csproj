@@ -12,6 +12,9 @@
 		<!--<CustomManagedPath>E:\SteamLibrary\steamapps\common\Cities Skylines II\Cities2_Data\Managed</CustomManagedPath>-->
     
 		<AdditionalFilesDirectory>Resources</AdditionalFilesDirectory>
+
+		<!-- Don't ship the documentation (.xml) of the libraries. -->
+		<AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
 		
 		<!--The file where mod information which is required for publishing mod on PDX mods are stored-->
 		<PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>

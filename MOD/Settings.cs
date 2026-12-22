@@ -71,15 +71,15 @@ namespace ExtendedRadio
 
         // I wish the INSERT key was in
         [SettingsUISection(kKeybindsSection, kRadioControlsGroup)]
-        [SettingsUIKeyboardBinding(BindingKeyboard.None, actionName: nameof(PrevSongRadioBinding), alt: true)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.PageDown, actionName: nameof(PrevSongRadioBinding), alt: true)]
         public ProxyBinding PrevSongRadioBinding { get; set; }
 
         [SettingsUISection(kKeybindsSection, kRadioControlsGroup)]
-        [SettingsUIKeyboardBinding(BindingKeyboard.Delete, actionName: nameof(VolumeDownRadioBinding), alt: true)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.None, actionName: nameof(VolumeDownRadioBinding), alt: true)]
         public ProxyBinding VolumeDownRadioBinding { get; set; }
 
         [SettingsUISection(kKeybindsSection, kRadioControlsGroup)]
-        [SettingsUIKeyboardBinding(BindingKeyboard.PageDown, actionName: nameof(VolumeUpRadioBinding), alt: true)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.None, actionName: nameof(VolumeUpRadioBinding), alt: true)]
         public ProxyBinding VolumeUpRadioBinding { get; set; }
 
 

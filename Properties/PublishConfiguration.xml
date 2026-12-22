@@ -63,7 +63,7 @@ Looking to discuss Cities: Skylines 2 Unofficial modding together with other mod
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/extendedradio.1644751/" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.4.10" />
+	<ModVersion Value="1.5.0" />
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.7.*" />
 	<!--Dependency for the mod, can be set multiple times-->
@@ -71,8 +71,23 @@ Looking to discuss Cities: Skylines 2 Unofficial modding together with other mod
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 	<!-- <ChangeLog Value="" /> -->
 	<ChangeLog>
+### New Features
+- **Web radios (experimental)** — listen to live radios from the internet in a new "Live" network. Disabled by default: enable it in the new "Web Radio" tab of the settings, then click "Reload radios".
+  - Add, edit and remove your own stations directly in the radio panel, with a name, a URL, and an optional description and icon. No station is included.
+  - Supports MP3, AAC and Ogg Vorbis streams, and m3u8, m3u and pls playlists.
+  - A Test button checks that a station works before you add it.
+  - Shows what is on air (title, artist, album...) when the station sends it.
+  - Only https links are allowed. The server of a station can see your IP address; the mod only connects to it while you listen to the station or test it, and once to download its icon.
+- **Search** — new button in the header of the radio panel to search a station in all the networks.
+
+### Improvements
+- MP3, WAV and FLAC support can be enabled or disabled with "Reload radios", without restarting the game.
+- New default keybinds: Previous song is now on Alt + Page Down, and the volume has no key by default.
+- Clearer descriptions in the settings.
+
 ### Fixes
-- Fix for v1.7.0f1 (Parks and Adventures) game update
+- Fixed the keybinds not working.
+- Fixed the volume up and volume down keybinds having each other's name in the settings.
   </ChangeLog>
 	<!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon-->
   <ExternalLink Type="crowdin" Url="https://crowdin.com/project/extendedradio" />

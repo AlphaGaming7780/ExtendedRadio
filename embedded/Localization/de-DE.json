@@ -42,9 +42,13 @@
   "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.AudioFormatSupport]": "Audio-Format-Unterstützung",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWarning]": "Das vom Spiel unterstützte Standard-Audioformat ist OGG. Bitte versuche es zu vermeiden, andere Formate als OGG zu verwenden.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Unterstützung für MP3-Dateien",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Unterstützung für MP3-Dateien aktivieren; das Spiel muss neu gestartet werden.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Unterstützung für MP3-Dateien aktivieren; das Radio muss neu geladen werden.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Unterstützung für WAV-Dateien",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Unterstützung für WAV-Dateien aktivieren; das Spiel muss neu gestartet werden.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Unterstützung für WAV-Dateien aktivieren; das Radio muss neu geladen werden.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Unterstützung für FLAC-Dateien",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Unterstützung für FLAC Dateien aktivieren; das Spiel muss neu gestartet werden."
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Unterstützung für FLAC Dateien aktivieren; das Radio muss neu geladen werden.",
+
+  "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.WebRadio]": "Webradio",
+  "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "Webradios aktivieren (experimentell)",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "Fügt ein „Live“-Netzwerk mit Live-Sendern aus dem Internet hinzu. Der Mod verbindet sich nur mit dem Server eines Senders, während du ihn hörst; dieser Server kann deine IP-Adresse sehen. Vergiss nicht, das Radio neu zu laden."
 }

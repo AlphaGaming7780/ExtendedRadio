@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Colossal.IO.AssetDatabase;
 using Game.Audio.Radio;
+using ExtendedRadio.UI;
 using HarmonyLib;
 using static Game.Audio.Radio.Radio;
 
@@ -31,10 +32,13 @@ namespace ExtendedRadio
 			radio = __instance;
 			radioTravers = Traverse.Create(__instance);
 
+            AudioFormats.Apply();
             if (ExtendedRadioMod.s_setting.MixNetworkEnabled) MixNetwork.CreateMixNetwork();
 			CustomRadios.LoadCustomRadios();
 			RadioAddons.LoadRadioAddons();
             if (ExtendedRadioMod.s_setting.MixNetworkEnabled) MixNetwork.UpdateRadioTags();
+			// After the Mix Network: a stream can't be mixed with files.
+			LiveNetwork.LoadStations();
 
 			OnRadioLoaded?.Invoke();
 

@@ -8,6 +8,7 @@ import { StatisticsItemSCSS } from "@game-ui/game/components/statistics-panel/me
 import { Checkbox } from "@game-ui/common/input/toggle/checkbox/checkbox";
 import { StatisticsCheckboxSCSS } from "@game-ui/game/components/statistics-panel/menu/item/statistics-checkbox.module.scss";
 import MixNetworkSCSS from "../mods/Styles/MixNetworks.module.scss";
+import { LiveStationDetail, liveNetworkName } from "./LiveNetwork";
 import { FoldoutItemSCSS } from "@game-ui/common/foldout/foldout-item.module.scss";
 
 export type RadioTag = {
@@ -90,6 +91,8 @@ export const StationDetailExtend: ModuleRegistryExtend = (Component: any) => {
 					}
 				</Scrollable>
 			</div> 
+		} else if (selectedNetwork === liveNetworkName) {
+			return <LiveStationDetail className={props?.className} />
 		} else {
 			return <Component {...props}> </Component>
 		}

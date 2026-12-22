@@ -163,11 +163,11 @@ namespace ExtendedRadio
             {
                 if (ExtendedRadio.radio.currentClip.m_Emergency == Entity.Null && ExtendedRadioMod.s_setting.MixNetworkFinishCurrentClip)
                 {
-                    ExtendedRadio.radioTravers.Method("FinishCurrentClip").GetValue();
+                    RadioPrivate.FinishCurrentClip();
                 }
-                ExtendedRadio.radioTravers.Method("SetupOrSkipSegment").GetValue();
-                ExtendedRadio.radioTravers.Method("ClearQueue", new[] { typeof(bool) }).GetValue(false);
-                ExtendedRadio.radioTravers.Field("m_ReplayIndex").SetValue(0);
+                RadioPrivate.SetupOrSkipSegment();
+                RadioPrivate.ClearQueue();
+                RadioPrivate.m_ReplayIndex = 0;
             }
 
             ExtendedRadioMod.s_setting.EnabledTags = s_enabledTags;
@@ -175,8 +175,8 @@ namespace ExtendedRadio
 
         internal static void CreateMixNetwork()
         {
-            s_networks = ExtendedRadio.radioTravers.Field("m_Networks").GetValue<Dictionary<string, RadioNetwork>>();
-            s_radioChannels = ExtendedRadio.radioTravers.Field("m_RadioChannels").GetValue<Dictionary<string, RuntimeRadioChannel>>();
+            s_networks = RadioPrivate.m_Networks;
+            s_radioChannels = RadioPrivate.m_RadioChannels;
 
             foreach (RadioNetwork network in s_networks.Values) network.uiPriority++;
 
@@ -229,9 +229,9 @@ namespace ExtendedRadio
             s_networks.Add(mixNetwork.name, mixNetwork);
             s_radioChannels.Add(mixChannel.name, mixChannel.CreateRuntime(""));
 
-            ExtendedRadio.radioTravers.Field("m_Networks").SetValue(s_networks);
-            ExtendedRadio.radioTravers.Field("m_RadioChannels").SetValue(s_radioChannels);
-            ExtendedRadio.radioTravers.Field("m_CachedRadioChannelDescriptors").SetValue(null);
+            RadioPrivate.m_Networks = s_networks;
+            RadioPrivate.m_RadioChannels = s_radioChannels;
+            RadioPrivate.m_CachedRadioChannelDescriptors = null;
 
             s_networks = null;
             s_radioChannels = null;
@@ -239,7 +239,7 @@ namespace ExtendedRadio
 
         internal static void UpdateRadioTags()
         {
-            s_radioChannels = ExtendedRadio.radioTravers.Field("m_RadioChannels").GetValue<Dictionary<string, RuntimeRadioChannel>>();
+            s_radioChannels = RadioPrivate.m_RadioChannels;
 
             s_radiosTags.Clear();
 

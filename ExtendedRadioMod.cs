@@ -9,6 +9,7 @@ using Colossal.Json;
 using Colossal.Logging;
 using Colossal.PSI.Environment;
 using Colossal.UI;
+using ExtendedRadio.Streams;
 using ExtendedRadio.Systems;
 using ExtendedRadio.UI;
 using Game;
@@ -72,10 +73,9 @@ namespace ExtendedRadio
 
             updateSystem.UpdateAt<MainSystem>(SystemUpdatePhase.LateUpdate);
 			updateSystem.UpdateAt<MixNetwork>(SystemUpdatePhase.UIUpdate);
+			updateSystem.UpdateAt<LiveNetwork>(SystemUpdatePhase.UIUpdate);
 
-			if (s_setting.AudioFormatMP3)	DefaultAssetFactory.instance.MapSupportedExtension<AudioAsset>(".mp3", false);
-            if (s_setting.AudioFormatWAV)	DefaultAssetFactory.instance.MapSupportedExtension<AudioAsset>(".wav", false);
-            if (s_setting.AudioFormatFLAC)	DefaultAssetFactory.instance.MapSupportedExtension<AudioAsset>(".flac", false);
+			AudioFormats.Apply();
 
             harmony = new($"{nameof(ExtendedRadio)}.{nameof(ExtendedRadioMod)}");
 			harmony.PatchAll(typeof(ExtendedRadioMod).Assembly);
@@ -87,6 +87,8 @@ namespace ExtendedRadio
 		public void OnDispose()
 		{
 			log.Info(nameof(OnDispose));
+			LiveNetwork.UnloadStations();
+			StationIcons.RemoveHost();
 			harmony.UnpatchAll($"{nameof(ExtendedRadio)}.{nameof(ExtendedRadioMod)}");
 			Icons.UnLoadIconsFolder();
             DirectoryInfo directoryInfo = new(Path.Combine(EnvPath.kUserDataPath, "ModSettings"));
@@ -138,7 +140,7 @@ namespace ExtendedRadio
 				if (oldFragment != null)
 				{
 					userDatabase.dataSource.DeleteEntryFromDatabase(oldFragment.guid);
-					Traverse.Create(legacyAsset).Field("m_SettingFragments").GetValue<HashSet<SettingAsset.Fragment>>().Remove(oldFragment);
+					legacyAsset.SettingFragments().Remove(oldFragment);
 				}
 				if (File.Exists(oldFile)) File.Delete(oldFile);
 				if (File.Exists(oldFile + ".cid")) File.Delete(oldFile + ".cid");

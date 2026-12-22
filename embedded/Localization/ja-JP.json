@@ -42,9 +42,13 @@
   "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.AudioFormatSupport]": "音声フォーマットのサポート",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWarning]": "ゲームで使用されているデフォルトの音声フォーマットはOGGです。OGG以外の音声フォーマットの使用は避けることをおすすめします。",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "MP3ファイルをサポート",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "MP3ファイルを読み込めるようにします。 ゲームの再起動が必要です。",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "MP3ファイルを読み込めるようにします。 ラジオの再読み込みが必要です。",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "MP3ファイルをサポート",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "WAVファイルを読み込めるようにします。 ゲームの再起動が必要です。",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "WAVファイルを読み込めるようにします。 ラジオの再読み込みが必要です。",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "FLACファイルをサポート",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "FLACファイルを読み込めるようにします。 ゲームの再起動が必要です。"
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "FLACファイルを読み込めるようにします。 ラジオの再読み込みが必要です。",
+
+  "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.WebRadio]": "ウェブラジオ",
+  "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "ウェブラジオを有効にする(実験的)",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "インターネットのライブ放送局を含む「Live」ネットワークを追加します。MODが放送局のサーバーに接続するのは再生中のみです。そのサーバーにはあなたのIPアドレスが見えます。ラジオの再読み込みを忘れないでください。"
 }

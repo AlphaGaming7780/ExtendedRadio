@@ -42,9 +42,13 @@
   "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.AudioFormatSupport]": "Obsługiwany format audio",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWarning]": "Domyślnym formatem audio obsługiwanym przez grę jest OGG. Spróbuj unikać używania innych formatów niż OGG.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Obsługa plików MP3",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Włącz obsługę plików MP3; gra musi zostać uruchomiona ponownie.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Włącz obsługę plików MP3; radio musi zostać przeładowane.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Obsługa plików WAV",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Włącz obsługę plików WAV; gra musi zostać uruchomiona ponownie.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Włącz obsługę plików WAV; radio musi zostać przeładowane.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Obsługa plików FLAC",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Włącz obsługę plików FLAC; gra musi zostać uruchomiona ponownie."
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Włącz obsługę plików FLAC; radio musi zostać przeładowane.",
+
+  "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.WebRadio]": "Radio internetowe",
+  "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "Włącz radia internetowe (eksperymentalne)",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "Dodaje sieć „Live” ze stacjami na żywo z Internetu. Mod łączy się z serwerem stacji tylko podczas jej słuchania; serwer ten widzi twój adres IP. Nie zapomnij przeładować radia."
 }

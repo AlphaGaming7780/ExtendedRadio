@@ -9,7 +9,6 @@ namespace ExtendedRadio.Systems
     public partial class MainSystem : GameSystemBase
     {
         private RadioUISystem _radioUISystem;
-        private Traverse _radioUISystemTraverse;
 
         private ProxyAction _pauseRadioBinding;
         private ProxyAction _muteRadioBinding;
@@ -22,7 +21,6 @@ namespace ExtendedRadio.Systems
         {
             base.OnCreate();
             _radioUISystem = World.GetOrCreateSystemManaged<RadioUISystem>();
-            _radioUISystemTraverse = Traverse.Create(_radioUISystem);
 
             _pauseRadioBinding = ExtendedRadioMod.s_setting.GetAction(nameof(ExtendedRadioMod.s_setting.PauseRadioBinding));
             _muteRadioBinding = ExtendedRadioMod.s_setting.GetAction(nameof(ExtendedRadioMod.s_setting.MuteRadioBinding));
@@ -34,12 +32,12 @@ namespace ExtendedRadio.Systems
 
         protected override void OnUpdate()
         {
-            if (_pauseRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystemTraverse.Method("SetPaused", new[] { typeof(bool) }).GetValue(!ExtendedRadio.radio.paused);
-            if (_muteRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystemTraverse.Method("SetMuted", new[] { typeof(bool) }).GetValue(!ExtendedRadio.radio.muted);
+            if (_pauseRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystem.SetRadioPaused(!ExtendedRadio.radio.paused);
+            if (_muteRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystem.SetRadioMuted(!ExtendedRadio.radio.muted);
             if (_nextSongRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) ExtendedRadio.radio.NextSong();
             if (_prevSongRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) ExtendedRadio.radio.PreviousSong();
-            if (_volumeUpRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystemTraverse.Method("SetVolume", new[] { typeof(float) }).GetValue(SharedSettings.instance.audio.radioVolume + 0.05f);
-            if (_volumeDownRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystemTraverse.Method("SetVolume", new[] { typeof(float) }).GetValue(SharedSettings.instance.audio.radioVolume - 0.05f);
+            if (_volumeUpRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystem.SetRadioVolume(SharedSettings.instance.audio.radioVolume + 0.05f);
+            if (_volumeDownRadioBinding.WasPerformedThisFrame() && ExtendedRadio.radio != null && ExtendedRadio.radio.isEnabled) _radioUISystem.SetRadioVolume(SharedSettings.instance.audio.radioVolume - 0.05f);
         }
     }
 }

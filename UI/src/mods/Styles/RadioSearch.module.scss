@@ -1,0 +1,64 @@
+.title-bar {
+	position: relative;
+}
+
+// No "top: 50%" here: the game doesn't compute it like a browser. These are the paddings of the title bar.
+.button {
+	position: absolute;
+	left: 10rem;
+	top: 6rem;
+	width: 24rem;
+	height: 24rem;
+	padding: 1.5rem;
+	--iconColor: white;
+}
+
+.field {
+	flex: 1;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin: 0 10rem;
+}
+
+.input {
+	box-sizing: border-box;
+	width: 100%;
+	// As high as the buttons, else the title bar would grow when the search opens.
+	height: 24rem;
+	padding: 0 30rem 0 10rem;
+	color: white;
+	font-size: var(--fontSizeS);
+	background-color: rgba(255, 255, 255, 0.1);
+	border-style: solid;
+	border-width: var(--stroke1);
+	border-color: rgba(255, 255, 255, 0.2);
+	border-radius: 4rem;
+}
+
+// The class is added by the input of the game.
+.input:global(.placeholder) {
+	color: rgba(255, 255, 255, 0.5);
+}
+
+.input:focus {
+	border-color: var(--accentColorNormal);
+}
+
+// Over the end of the input.
+.clear {
+	position: relative;
+	flex-shrink: 0;
+	width: 20rem;
+	height: 20rem;
+	margin-left: -24rem;
+	margin-right: 4rem;
+	padding: 4rem;
+	--iconColor: rgba(255, 255, 255, 0.7);
+}
+
+.no-result {
+	padding: 16rem;
+	color: #504c53;
+	font-size: var(--fontSizeS);
+}

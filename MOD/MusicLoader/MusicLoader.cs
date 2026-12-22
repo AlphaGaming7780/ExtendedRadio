@@ -99,7 +99,6 @@ namespace ExtendedRadio
             using (Stream writeStream = audioAsset.GetReadStream())
             {
                 Dictionary<Metatag, string> m_Metatags = new();
-                Traverse audioAssetTravers = Traverse.Create(audioAsset);
                 Track track = new(writeStream, audioAsset.database.GetMeta(audioAsset.id.guid).extension, null);
                 AddMetaTag(audioAsset, m_Metatags, Metatag.Title, string.IsNullOrEmpty(jsAudioAsset.Title) ? track.Title : jsAudioAsset.Title);
                 AddMetaTag(audioAsset, m_Metatags, Metatag.Album, string.IsNullOrEmpty(jsAudioAsset.Album) ? track.Album : jsAudioAsset.Album);
@@ -113,7 +112,7 @@ namespace ExtendedRadio
                 AddMetaTag(audioAsset, m_Metatags, Metatag.NewsType, track, "NEWS TYPE", jsAudioAsset.NewsType);
                 AddMetaTag(audioAsset, m_Metatags, Metatag.WeatherType, track, "WEATHER TYPE", jsAudioAsset.WeatherType);
 
-                audioAssetTravers.Field("m_Metatags").SetValue(m_Metatags);
+                audioAsset.Metatags() = m_Metatags;
 
                 //bool isDirty = false;
                 

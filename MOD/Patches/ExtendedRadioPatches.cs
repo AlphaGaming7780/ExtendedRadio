@@ -3,6 +3,8 @@ using System.Linq;
 using Colossal.IO.AssetDatabase;
 using Game.Audio.Radio;
 using HarmonyLib;
+using ExtendedRadio.Streams;
+using ExtendedRadio.UI;
 using UnityEngine;
 using static Game.Audio.Radio.Radio;
 using Game.UI.InGame;
@@ -111,6 +113,13 @@ namespace ExtendedRadio.Patches
         {
             static bool Prefix(AudioAsset __instance, ref Task<AudioClip> __result, bool useCached = true, AudioType audioType = AudioType.OGGVORBIS)
             {
+                // A stream has no file, so no path.
+                if (__instance is StreamAudioAsset streamAsset)
+                {
+                    __result = streamAsset.LoadClip();
+                    return false;
+                }
+
                 string extension = Path.GetExtension(__instance.path);
                 if(extension == null)
                 {
@@ -131,6 +140,7 @@ namespace ExtendedRadio.Patches
         {
             static bool Prefix(Radio __instance, RuntimeSegment segment)
             {
+                if (LiveNetwork.IsStreamSegment(segment)) return false;
                 if (__instance.currentChannel.network != MixNetwork.MixNetworkName) return true;
 
                 IEnumerable<AudioAsset> assets = AssetDatabase.global.GetAssets<AudioAsset>(SearchFilter<AudioAsset>.ByCondition( (AudioAsset asset) => DataBaseConditionCheck(asset, segment.type) ) );
@@ -156,7 +166,7 @@ namespace ExtendedRadio.Patches
             static bool Prefix(Radio __instance, RuntimeSegment segment)
             {
                 if (__instance.currentChannel.network != MixNetwork.MixNetworkName) return true;
-                Dictionary<string, RadioNetwork> m_Networks = ExtendedRadio.radioTravers.Field("m_Networks").GetValue<Dictionary<string, RadioNetwork>>();
+                Dictionary<string, RadioNetwork> m_Networks = RadioPrivate.m_Networks;
                 segment.clips = new List<AudioAsset>();
                 if (m_Networks.TryGetValue(__instance.currentChannel.network, out RadioNetwork radioNetwork) && radioNetwork.allowAds && MixNetwork.s_enabledTags.ContainsKey(segment.type))
                 {
@@ -216,7 +226,7 @@ namespace ExtendedRadio.Patches
             static bool Prefix(Radio __instance, RuntimeSegment segment)
             {
                 if (__instance.currentChannel.network != MixNetwork.MixNetworkName) return true;
-                Dictionary<string, RadioNetwork> m_Networks = ExtendedRadio.radioTravers.Field("m_Networks").GetValue<Dictionary<string, RadioNetwork>>();
+                Dictionary<string, RadioNetwork> m_Networks = RadioPrivate.m_Networks;
                 segment.clips = new List<AudioAsset>();
                 if (m_Networks.TryGetValue(__instance.currentChannel.network, out RadioNetwork radioNetwork) && !radioNetwork.allowAds && MixNetwork.s_enabledTags.ContainsKey(segment.type))
                 {

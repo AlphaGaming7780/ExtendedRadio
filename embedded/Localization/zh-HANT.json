@@ -42,9 +42,13 @@
   "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.AudioFormatSupport]": "音頻格式支援",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWarning]": "遊戲預設支援的音頻格式為 OGG。請盡量避免使用 OGG 以外的格式。",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "支援 MP3 文件",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "啟用 MP3 文件支援；遊戲必須重新啟動。",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "啟用 MP3 文件支援；電台必須重新載入。",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "支援 WAV 文件",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "啟用 WAV 文件支援；遊戲必須重新啟動。",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "啟用 WAV 文件支援；電台必須重新載入。",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "支援 FLAC 文件",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "啟用 FLAC 文件支援；遊戲必須重新啟動。"
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "啟用 FLAC 文件支援；電台必須重新載入。",
+
+  "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.WebRadio]": "網路電台",
+  "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "啟用網路電台(實驗性)",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "新增包含網際網路直播電台的「Live」網路。模組僅在您收聽某個電台時才連線至其伺服器;該伺服器可以看到您的 IP 位址。別忘了重新載入電台。"
 }

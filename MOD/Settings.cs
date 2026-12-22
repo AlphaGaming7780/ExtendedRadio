@@ -1,4 +1,5 @@
 using Colossal.IO.AssetDatabase;
+using ExtendedRadio.Streams;
 using Game.Input;
 using Game.Modding;
 using Game.Settings;
@@ -98,7 +99,16 @@ namespace ExtendedRadio
         public bool AudioFormatFLAC { get; set; } = false;
 
 
+        public const string kWebRadioSection = "WebRadio";
+
+        [SettingsUISection(kWebRadioSection, kWebRadioSection)]
+        public bool WebRadioEnabled { get; set; } = false;
+
+
         public string LastRadio = null;
+
+        /// <summary>The web radios added by the player. SetDefaults keeps them on purpose. Null by default, so an emptied list is saved too.</summary>
+        public List<WebStation> WebStations = null;
 
 
         public override void SetDefaults()
@@ -106,6 +116,7 @@ namespace ExtendedRadio
             DisableAdsOnStartup = false;
             SaveLastRadio = true;
             LastRadio = null;
+            WebRadioEnabled = false;
             ResetKeyBindings();
         }
     }

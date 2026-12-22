@@ -10,6 +10,7 @@ namespace ExtendedRadio.UI
         public static readonly string COUIBaseLocation = $"coui://{kIconsResourceKey}";
         public static readonly string DefaultRadioIcon = $"{COUIBaseLocation}/resources/DefaultIcon.svg";
         public static readonly string MixNetworkIcon = $"{COUIBaseLocation}/resources/MixNetwork.svg";
+        public static readonly string LiveNetworkIcon = $"{COUIBaseLocation}/resources/LiveNetwork.svg";
         private static bool _iconLoaded = false;
 
         internal static void AddNewIconsFolder(string pathToFolder)

@@ -1,0 +1,70 @@
+.add-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.add-glyph {
+	width: 28rem;
+	height: 28rem;
+	background-color: var(--accentColorDark);
+	mask-size: contain;
+	mask-position: center;
+	mask-repeat: no-repeat;
+}
+
+.field {
+	padding: 16rem 0 0 0;
+}
+
+.input {
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 6rem;
+	padding: 6rem 10rem;
+	color: #504c53;
+	font-size: var(--fontSizeS);
+	background-color: rgba(255, 255, 255, 0.5);
+	border-style: solid;
+	border-width: var(--stroke2);
+	border-color: rgba(0, 0, 0, 0.1);
+	border-radius: 4rem;
+}
+
+.input:hover, .input:focus {
+	border-color: var(--accentColorNormal);
+}
+
+.hint {
+	margin-top: 6rem;
+	font-size: var(--fontSizeXS);
+	opacity: 0.8;
+}
+
+.message {
+	padding: 16rem 0;
+	font-size: var(--fontSizeS);
+}
+
+.error {
+	color: #b3301c;
+}
+
+.success {
+	color: #3f7d14;
+}
+
+.buttons {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	padding: 12rem 16rem;
+	border-top-style: solid;
+	border-top-width: var(--stroke2);
+	border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+.button {
+	flex: 1;
+	margin: 0 4rem;
+}

@@ -42,9 +42,13 @@
   "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.AudioFormatSupport]": "오디오 포맷 지원",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWarning]": "게임에서 지원하는 기본 오디오 포맷은 OGG입니다. OGG 외의 포맷은 사용하지 않도록 주의하세요.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "MP3 파일 지원",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "MP3 파일을 지원합니다; 게임 재실행이 필요합니다.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "MP3 파일을 지원합니다; 라디오를 다시 불러와야 합니다.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "WAV 파일 지원",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "WAV 파일을 지원합니다; 게임 재실행이 필요합니다.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "WAV 파일을 지원합니다; 라디오를 다시 불러와야 합니다.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "FLAC 파일 지원",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "FLAC파일을 지원합니다; 게임 재실행이 필요합니다."
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "FLAC파일을 지원합니다; 라디오를 다시 불러와야 합니다.",
+
+  "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.WebRadio]": "웹 라디오",
+  "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "웹 라디오 활성화(실험적)",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "인터넷 실시간 방송국이 있는 \"Live\" 네트워크를 추가합니다. 모드는 방송국을 듣는 동안에만 해당 서버에 연결하며, 그 서버는 사용자의 IP 주소를 볼 수 있습니다. 라디오를 다시 불러오는 것을 잊지 마세요."
 }

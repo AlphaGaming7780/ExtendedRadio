@@ -42,9 +42,13 @@
   "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.AudioFormatSupport]": "Suporte para formatos de áudio",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWarning]": "O formato de áudio padrão suportado pelo jogo é OGG. Tenta evitar usar outros formatos que não sejam OGG.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Suporte para ficheiros MP3",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Ativa o suporte para ficheiros MP3. O jogo tem que ser reiniciado.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatMP3]": "Ativa o suporte para ficheiros MP3. O rádio tem que ser recarregado.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Suporte para ficheiros WAV",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Ativa o suporte para ficheiros WAV. O jogo tem que ser reiniciado.",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatWAV]": "Ativa o suporte para ficheiros WAV. O rádio tem que ser recarregado.",
   "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Suporte para ficheiros FLAC",
-  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Ativa o suporte para ficheiros FLAC. O jogo tem que ser reiniciado."
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.AudioFormatFLAC]": "Ativa o suporte para ficheiros FLAC. O rádio tem que ser recarregado.",
+
+  "Options.TAB[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.WebRadio]": "Rádio web",
+  "Options.OPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "Ativar as rádios web (experimental)",
+  "Options.OPTION_DESCRIPTION[ExtendedRadio.ExtendedRadio.ExtendedRadioMod.Setting.WebRadioEnabled]": "Adiciona uma rede \"Live\" com estações em direto da Internet. O mod só se liga ao servidor de uma estação enquanto a ouve; esse servidor pode ver o seu endereço IP. Não se esqueça de recarregar o rádio."
 }

@@ -20,8 +20,8 @@ namespace ExtendedRadio
 		private static int radioNetworkIndex;
 		static internal void LoadCustomRadios() {
 
-			m_Networks = ExtendedRadio.radioTravers.Field("m_Networks").GetValue<Dictionary<string, RadioNetwork>>();
-			m_RadioChannels = ExtendedRadio.radioTravers.Field("m_RadioChannels").GetValue<Dictionary<string, RuntimeRadioChannel>>();
+			m_Networks = RadioPrivate.m_Networks;
+			m_RadioChannels = RadioPrivate.m_RadioChannels;
 
 			radioNetworkIndex = m_Networks.Count;
 
@@ -69,9 +69,9 @@ namespace ExtendedRadio
 				}
 			}
 
-            ExtendedRadio.radioTravers.Field("m_Networks").SetValue(m_Networks);
-			ExtendedRadio.radioTravers.Field("m_RadioChannels").SetValue(m_RadioChannels);
-			ExtendedRadio.radioTravers.Field("m_CachedRadioChannelDescriptors").SetValue(null);
+            RadioPrivate.m_Networks = m_Networks;
+			RadioPrivate.m_RadioChannels = m_RadioChannels;
+			RadioPrivate.m_CachedRadioChannelDescriptors = null;
 
             if (ExtendedRadioMod.s_setting.SaveLastRadio && ExtendedRadioMod.s_setting.LastRadio != null && m_RadioChannels.TryGetValue(ExtendedRadioMod.s_setting.LastRadio, out RuntimeRadioChannel channel))
             {
@@ -177,7 +177,7 @@ namespace ExtendedRadio
 			
 			while (m_RadioChannels.ContainsKey(radioChannel.name))
 			{
-				radioChannel.name = radioChannel.name + "_" + ExtendedRadio.radioTravers.Method("MakeUniqueRandomName", radioChannel.name, 4).GetValue<string>();
+				radioChannel.name = radioChannel.name + "_" + RadioPrivate.MakeUniqueRandomName(radioChannel.name, 4);
 			}
 
 			radioChannel.nameId = radioChannel.name;
@@ -261,7 +261,7 @@ namespace ExtendedRadio
 
 				while (m_RadioChannels.ContainsKey(radioName))
 				{
-					radioName = radioName + "_" + ExtendedRadio.radioTravers.Method("MakeUniqueRandomName", radioName, 4).GetValue<string>();
+					radioName = radioName + "_" + RadioPrivate.MakeUniqueRandomName(radioName, 4);
 				}
 
 				radioChannel = new() {

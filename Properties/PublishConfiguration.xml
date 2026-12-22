@@ -8,7 +8,6 @@
 	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 	<!--LongDescription Value="This is a long description" /-->
 	<LongDescription>
-#ExtendedRadio
 This mod aims to add features and improve existing ones for the game's radio player.
 
 ### -> [Changelog](https://github.com/AlphaGaming7780/ExtendedRadio/blob/master/CHANGELOG.md)
@@ -16,11 +15,24 @@ This mod aims to add features and improve existing ones for the game's radio pla
 
 ## Features
 - Custom radios
+- Web radios (experimental): add your own live radios from the internet, directly in the radio panel
+- Search a station in all the networks
 - Mix Network
+- Support for MP3, WAV and FLAC files
 - Keybinds
 - Radio Add-ons
 - Radio Mod
 - API
+
+## Web radios
+Web radios are disabled by default. To use them:
+1. Enable them in the "Web Radio" tab of the settings.
+2. Click "Reload radios".
+3. Open the new "Live" network in the radio panel and add a station.
+
+No station is included. MP3, AAC and Ogg Vorbis streams are supported, as well as m3u8, m3u and pls playlists (https only).
+
+**Privacy**: the server of a station can see your IP address. The mod only connects to it while you listen to the station or test it, and once to download its icon if you choose one.
 
 ## Translation
 ⚠️ This mod uses crowdin so there maybe inconsistencies with translations due to translations from different translators ⚠️

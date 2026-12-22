@@ -37,13 +37,10 @@
 	<ItemGroup>
 		<PackageReference Include="Lib.Harmony" Version="2.2.2" />
 		<PackageReference Include="NLayer" Version="3.1.1" />
-		<PackageReference Include="NVorbis" Version="0.10.5" />
 		<PackageReference Include="SharpJaad.AAC" Version="0.2.1" />
-		<!-- Dependencies of NVorbis that must not be shipped: the game has its own System.Memory, which doesn't need the others. -->
-		<PackageReference Include="System.Memory" Version="4.5.3" ExcludeAssets="all" />
-		<PackageReference Include="System.Buffers" Version="4.4.0" ExcludeAssets="all" />
-		<PackageReference Include="System.Numerics.Vectors" Version="4.4.0" ExcludeAssets="all" />
-		<PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="4.5.2" ExcludeAssets="all" />
+		<!-- NuGet would choose its .NET Framework version, which needs System.ValueTuple.dll. The other one only needs what the game has. -->
+		<PackageReference Include="NVorbis" Version="0.10.5" ExcludeAssets="all" GeneratePathProperty="true" />
+		<Reference Include="NVorbis" HintPath="$(PkgNVorbis)\lib\netstandard2.0\NVorbis.dll" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -62,13 +59,6 @@
 		<None Include="$(ModPropsFile)" Link="Properties\Mod.props" />
 		<None Include="$(ModTargetsFile)" Link="Properties\Mod.targets" />
 	</ItemGroup>
-
-	<!-- System.ValueTuple (needed by NVorbis) asks for the mscorlib of Windows, which would replace the one of the game. -->
-	<Target Name="KeepGameMscorlib" BeforeTargets="ResolveAssemblyReferences">
-		<ItemGroup>
-			<Reference Remove="mscorlib" />
-		</ItemGroup>
-	</Target>
 
 	<Target Name="BuildUI" BeforeTargets="AfterBuild">
 		<Exec Command="npm run build" WorkingDirectory="$(ProjectDir)/UI" />
